@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyPlan TJCE · G07 · Analista Judiciário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f6f5f1;--surf:#ffffff;--surf2:#fafaf8;--surfoff:#f0ede8;--divider:#e4e1db;--border:#d8d5cf;
+--text:#1e1c17;--muted:#78766f;--faint:#b5b3ad;--inv:#f9f8f5;
+--pri:#006d73;--prih:#004f55;--prihl:#d4e8e6;
+--suc:#3d7a1f;--suchl:#d3e6ca;
+--warn:#c96b00;--warnhl:#f4e2cc;
+--err:#961f6a;--errhl:#f0d4e6;
+--gold:#b98800;--goldhl:#f0e4c0;
+--blue:#005f8e;--bluehl:#cce0ef;
+--sh:0 1px 3px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+--r:6px;--rl:10px;--rf:999px;
+--tr:160ms ease;
+}
+[data-theme="dark"]{
+--bg:#131210;--surf:#1a1917;--surf2:#1e1d1b;--surfoff:#222120;--divider:#2a2926;--border:#353330;
+--text:#d4d2cd;--muted:#747270;--faint:#4e4d4a;--inv:#2c2b28;
+--pri:#3d9ba1;--prih:#1d7a80;--prihl:#1a3335;
+--suc:#5da03a;--suchl:#243318;
+--warn:#e08e2a;--warnhl:#3a2a15;
+--err:#cc5faa;--errhl:#361527;
+--gold:#d4a832;--goldhl:#3a2f10;
+--blue:#4a8ec0;--bluehl:#152436;
+--sh:0 1px 3px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:"DM Sans",sans-serif;font-size:14px;color:var(--text);background:var(--bg);line-height:1.55}
+h1,h2,h3,h4,.font-d{font-family:"Outfit",sans-serif}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+ul{list-style:none}
+
+/* ── HEADER ── */
+.hd{background:var(--surf);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+.logo{font-family:"Outfit",sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo-icon{width:28px;height:28px;background:var(--pri);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.logo-sub{font-weight:300;color:var(--muted);font-size:12px}
+.cdown{flex:1;max-width:460px;margin:0 auto;background:var(--prihl);border-radius:var(--rl);padding:6px 14px;display:flex;align-items:center;gap:10px}
+.cd-lbl{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;color:var(--pri);white-space:nowrap}
+.cd-blocks{display:flex;gap:6px;align-items:center}
+.cd-b{text-align:center;min-width:28px}
+.cd-n{font-family:"Outfit",sans-serif;font-size:18px;font-weight:700;color:var(--pri);line-height:1;font-variant-numeric:tabular-nums}
+.cd-u{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cd-sep{font-size:16px;color:var(--pri);opacity:.35;align-self:flex-start;padding-top:1px}
+.cd-exam{font-size:11px;color:var(--pri);margin-left:auto;white-space:nowrap;font-weight:600}
+.hd-r{display:flex;gap:6px;margin-left:auto}
+.ico-btn{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;transition:background var(--tr)}
+.ico-btn:hover{background:var(--surfoff)}
+.ico-btn svg{width:16px;height:16px}
+
+/* ── NAV ── */
+.nav{background:var(--surf);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.ntab{font-family:"Outfit",sans-serif;font-size:13px;font-weight:500;padding:10px 12px;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:5px;transition:color var(--tr),border-color var(--tr)}
+.ntab svg{width:14px;height:14px;flex-shrink:0}
+.ntab.on{color:var(--pri);border-bottom-color:var(--pri)}
+.ntab:hover{color:var(--text)}
+
+/* ── CONTENT ── */
+.pg{max-width:1440px;margin:0 auto;padding:20px}
+.pn{display:none}.pn.on{display:block}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--rf);font-family:"Outfit",sans-serif;font-size:11px;font-weight:600;white-space:nowrap;line-height:1.5}
+.t-LP{background:#ddeef9;color:#005f8e}[data-theme="dark"] .t-LP{background:#0f2233;color:#4a8ec0}
+.t-DC{background:#d5eceb;color:#006d73}[data-theme="dark"] .t-DC{background:#0d2223;color:#3d9ba1}
+.t-DA{background:#ecdff7;color:#6b2fa8}[data-theme="dark"] .t-DA{background:#281640;color:#a06ed8}
+.t-DCiv{background:#fce8d8;color:#8a3a10}[data-theme="dark"] .t-DCiv{background:#301508;color:#d4864a}
+.t-DPC{background:#e0f2d8;color:#3d7a1f}[data-theme="dark"] .t-DPC{background:#122208;color:#5da03a}
+.t-DPP{background:#fde0ea;color:#961f6a}[data-theme="dark"] .t-DPP{background:#2a0a1c;color:#cc5faa}
+.t-RL{background:#fff0cc;color:#8a6300}[data-theme="dark"] .t-RL{background:#271c00;color:#d4a832}
+.t-LCE{background:#ffe8d8;color:#8a4010}[data-theme="dark"] .t-LCE{background:#2a1005;color:#e0a060}
+.t-PCD{background:#e8e0f8;color:#5030a0}[data-theme="dark"] .t-PCD{background:#1a1030;color:#9070d8}
+.t-RED{background:#fdecd8;color:#c96b00}[data-theme="dark"] .t-RED{background:#2a1500;color:#e08e2a}
+.r5{background:#fde0ea;color:#961f6a}[data-theme="dark"] .r5{background:#2a0a1c;color:#cc5faa}
+.r4{background:#fce8d8;color:#8a3a10}[data-theme="dark"] .r4{background:#301508;color:#d4864a}
+.r3{background:#fff0cc;color:#8a6300}[data-theme="dark"] .r3{background:#271c00;color:#d4a832}
+.r2{background:#e0f2d8;color:#3d7a1f}[data-theme="dark"] .r2{background:#122208;color:#5da03a}
+.r1{background:#e8e8e8;color:#666}[data-theme="dark"] .r1{background:#2a2a2a;color:#888}
+
+/* ── TOOLBAR ── */
+.tb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tb-title{font-family:"Outfit",sans-serif;font-weight:700;font-size:20px}
+.tb-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tb-r{display:flex;gap:6px;align-items:center}
+
+/* ── WEEK TABS ── */
+.wktabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.wkbtn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--rf);border:1px solid var(--border);color:var(--muted);transition:all var(--tr)}
+.wkbtn.on,.wkbtn:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.wkpn{display:none}.wkpn.on{display:block}
+
+/* ── DAY GRID ── */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.dcol{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;min-height:260px}
+.dhd{padding:8px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.dname{font-family:"Outfit",sans-serif;font-weight:700;font-size:13px}
+.ddt{font-size:11px;color:var(--muted)}
+.d-rev{background:color-mix(in srgb,var(--pri) 8%,var(--surf))}.d-rev .dname{color:var(--pri)}
+.d-sun{background:color-mix(in srgb,var(--gold) 8%,var(--surf))}.d-sun .dname{color:var(--gold)}
+.d-sat{background:color-mix(in srgb,var(--suc) 6%,var(--surf))}.d-sat .dname{color:var(--suc)}
+.dcards{padding:6px 8px;display:flex;flex-direction:column;gap:6px;min-height:160px}
+.dcards.dov{background:var(--prihl)}
+
+/* ── CARD ── */
+.card{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;cursor:grab;transition:box-shadow var(--tr),transform var(--tr);user-select:none;position:relative}
+.card:active{cursor:grabbing;box-shadow:var(--sh);transform:scale(1.02)}
+.card.dragging{opacity:.4}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.card-title{font-size:11px;font-weight:600;color:var(--text);line-height:1.35;margin-bottom:3px}
+.card-sub{font-size:10px;color:var(--muted);line-height:1.3}
+.card-row{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.mini-sel{font-size:10px;border:1px solid var(--border);border-radius:4px;background:var(--surf);padding:1px 4px;color:var(--muted);flex:1;min-width:70px}
+.card-acts{display:flex;gap:3px;margin-left:auto}
+.ca-btn{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;transition:background var(--tr);flex-shrink:0}
+.ca-btn:hover{background:var(--surfoff)}
+.ca-btn svg{width:10px;height:10px}
+.s-I{border-left:3px solid var(--warn)!important}
+.s-R{border-left:3px solid var(--blue)!important}
+.s-F{border-left:3px solid var(--suc)!important;opacity:.65}
+.addbtn{width:100%;padding:5px;border:1px dashed var(--border);border-radius:var(--r);font-size:10px;color:var(--faint);display:flex;align-items:center;justify-content:center;gap:3px;margin-top:4px;transition:all var(--tr)}
+.addbtn:hover{border-color:var(--pri);color:var(--pri);background:var(--prihl)}
+
+/* ── KANBAN ── */
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+@media(max-width:800px){.kb{grid-template-columns:1fr}}
+.kbc{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl)}
+.kbhd{padding:10px 14px;border-bottom:1px solid var(--border);font-family:"Outfit",sans-serif;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.kbcnt{background:var(--surfoff);border-radius:var(--rf);padding:1px 7px;font-size:11px;color:var(--muted)}
+.kbbody{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:80px}
+.kbbody.dov{background:var(--prihl)}
+.kI .kbhd{border-top:3px solid var(--warn)}
+.kR .kbhd{border-top:3px solid var(--blue)}
+.kF .kbhd{border-top:3px solid var(--suc)}
+
+/* ── VIEW TOGGLE ── */
+.vtog{display:flex;background:var(--surfoff);border-radius:var(--rl);padding:3px;gap:2px}
+.vbtn{padding:5px 10px;border-radius:var(--r);font-family:"Outfit",sans-serif;font-size:11px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:4px;transition:all var(--tr)}
+.vbtn svg{width:12px;height:12px}
+.vbtn.on{background:var(--surf);color:var(--pri);box-shadow:var(--sh)}
+
+/* ── STATS ── */
+.srow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.sc{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);padding:12px 16px;flex:1;min-width:120px}
+.sc-lbl{font-size:11px;color:var(--muted);margin-bottom:3px}
+.sc-val{font-family:"Outfit",sans-serif;font-size:22px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pbar{height:4px;background:var(--surfoff);border-radius:var(--rf);margin-top:8px;overflow:hidden}
+.pfill{height:100%;border-radius:var(--rf);background:var(--pri);transition:width .5s ease}
+
+/* ── SUBJECTS ── */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.scard{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.shd{padding:10px 14px}
+.stitle{font-family:"Outfit",sans-serif;font-weight:700;font-size:13px;margin-bottom:2px}
+.snote{font-size:10px;color:var(--muted)}
+.stps{padding:0 14px 10px}
+.tp-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--divider)}
+.tp-row:last-child{border:none}
+.tp-nm{font-size:11px;flex:1;line-height:1.3}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dp{background:var(--border)}.di{background:var(--warn)}.dr{background:var(--blue)}.df{background:var(--suc)}
+
+/* ── CYCLES ── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ccard{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);padding:14px}
+.cday{font-family:"Outfit",sans-serif;font-weight:700;font-size:13px;margin-bottom:2px}
+.csub{font-size:10px;color:var(--muted);margin-bottom:10px}
+.cslot{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--divider);align-items:flex-start}
+.cslot:last-child{border:none}
+.ctime{font-size:10px;color:var(--faint);min-width:55px;padding-top:2px;font-variant-numeric:tabular-nums}
+.cinfo{flex:1}
+.ctitle{font-size:11px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.ctopic{font-size:10px;color:var(--muted);line-height:1.3}
+
+/* ── TIME TAB ── */
+.tbox{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:16px}
+.tboxt{font-family:"Outfit",sans-serif;font-weight:700;font-size:15px;margin-bottom:14px}
+.trow{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.dinp{border:1px solid var(--border);border-radius:var(--r);padding:5px 10px;background:var(--surfoff);font-size:13px}
+.tt{width:100%;border-collapse:collapse}
+.tt th{font-family:"Outfit",sans-serif;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 8px;text-align:left;border-bottom:2px solid var(--border)}
+.tt td{padding:5px 8px;border-bottom:1px solid var(--divider);font-size:11px;vertical-align:middle}
+.tt tr:last-child td{border:none}
+.hinp{width:72px;border:1px solid var(--border);border-radius:4px;padding:3px 5px;background:var(--surfoff);font-size:11px;text-align:center;font-variant-numeric:tabular-nums}
+.ninp{width:50px;border:1px solid var(--border);border-radius:4px;padding:3px 5px;background:var(--surfoff);font-size:11px;text-align:center}
+.pctd{font-weight:700;font-size:11px;border-radius:4px;padding:2px 6px;display:inline-block}
+.pc-r{background:#fde0ea;color:#961f6a}[data-theme="dark"] .pc-r{background:#2a0a1c;color:#cc5faa}
+.pc-y{background:#fce8d8;color:#8a3a10}[data-theme="dark"] .pc-y{background:#301508;color:#d4864a}
+.pc-g{background:#e0f2d8;color:#3d7a1f}[data-theme="dark"] .pc-g{background:#122208;color:#5da03a}
+.sbtn{background:var(--pri);color:#fff;border-radius:var(--r);padding:7px 18px;font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;transition:background var(--tr)}
+.sbtn:hover{background:var(--prih)}
+
+/* ── MODAL ── */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity var(--tr)}
+.mover.on{opacity:1;pointer-events:all}
+.modal{background:var(--surf2);border-radius:var(--rl);box-shadow:0 20px 60px rgba(0,0,0,.2);padding:22px;width:100%;max-width:460px;transform:translateY(8px);transition:transform var(--tr)}
+.mover.on .modal{transform:translateY(0)}
+.mtitle{font-family:"Outfit",sans-serif;font-weight:700;font-size:16px;margin-bottom:14px}
+.mf{margin-bottom:12px}
+.mlbl{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.minp,.msel,.mta{width:100%;border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;background:var(--surf);font-size:13px;transition:border-color var(--tr)}
+.minp:focus,.msel:focus,.mta:focus{outline:none;border-color:var(--pri)}
+.mta{min-height:60px;resize:vertical}
+.macts{display:flex;gap:6px;justify-content:flex-end;margin-top:14px}
+.pbtn{background:var(--pri);color:#fff;border-radius:var(--r);padding:7px 18px;font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;transition:background var(--tr)}
+.pbtn:hover{background:var(--prih)}
+.gbtn{border:1px solid var(--border);border-radius:var(--r);padding:7px 14px;font-size:13px;transition:all var(--tr)}
+.gbtn:hover{background:var(--surfoff)}
+.dbtn{background:var(--errhl);color:var(--err);border-radius:var(--r);padding:7px 14px;font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;transition:all var(--tr)}
+.dbtn:hover{background:var(--err);color:#fff}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--surf2);border:1px solid var(--border);border-radius:var(--rl);padding:10px 18px;box-shadow:var(--sh);font-size:13px;z-index:400;transform:translateY(16px);opacity:0;transition:all .22s ease;pointer-events:none}
+.toast.on{transform:translateY(0);opacity:1}
+.toast.ok{border-left:3px solid var(--suc)}
+
+/* ── PROGRESS ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.pc-card{background:var(--surf);border:1px solid var(--border);border-radius:var(--rl);padding:12px 14px}
+.pc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pc-pct{font-family:"Outfit",sans-serif;font-weight:700;font-size:18px}
+.pc-det{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ── RESP ── */
+@media(max-width:600px){.hd{flex-wrap:wrap}.cdown{order:3;max-width:100%;flex:0 0 100%}.dgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hd">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    StudyPlan <span class="logo-sub">TJCE · G07 · FCC 2026</span>
+  </div>
+
+  <div class="cdown">
+    <span class="cd-lbl">📅 Prova</span>
+    <div class="cd-blocks">
+      <div class="cd-b"><div class="cd-n" id="cdd">--</div><div class="cd-u">dias</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-b"><div class="cd-n" id="cdh">--</div><div class="cd-u">h</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-b"><div class="cd-n" id="cdm">--</div><div class="cd-u">min</div></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-b"><div class="cd-n" id="cds">--</div><div class="cd-u">seg</div></div>
+    </div>
+    <span class="cd-exam" id="examlbl">09/08/2026</span>
+    <button class="ico-btn" onclick="openExam()" title="Alterar data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    </button>
+  </div>
+
+  <div class="hd-r">
+    <button class="ico-btn" onclick="openAdd()" title="Adicionar tópico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+    </button>
+    <button class="ico-btn" id="thbtn" title="Tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="ntab on" onclick="tab('weekly',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Planejamento
+  </button>
+  <button class="ntab" onclick="tab('cycles',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Ciclos 2h/dia
+  </button>
+  <button class="ntab" onclick="tab('subjects',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Matérias
+  </button>
+  <button class="ntab" onclick="tab('progress',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Progresso
+  </button>
+  <button class="ntab" onclick="tab('time',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Tempo de Estudos
+  </button>
+</nav>
+
+<main class="pg">
+
+<!-- PLANEJAMENTO -->
+<div class="pn on" id="pn-weekly">
+  <div class="tb">
+    <div><div class="tb-title">Planejamento Semanal</div>
+    <div class="tb-sub">TJCE G07 · FCC · 2h/dia · Prova: 09/08/2026 · Incidências baseadas em pesquisa de provas FCC/Tribunais</div></div>
+    <div class="tb-r">
+      <div class="vtog">
+        <button class="vbtn on" id="vd" onclick="setv('dias')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dias
+        </button>
+        <button class="vbtn" id="vk" onclick="setv('kanban')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18"/><rect x="10" y="3" width="5" height="18"/><rect x="17" y="3" width="5" height="18"/></svg>Kanban
+        </button>
+      </div>
+      <button class="pbtn" onclick="openAdd()" style="font-size:11px;padding:5px 12px;display:flex;align-items:center;gap:4px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Adicionar
+      </button>
+    </div>
+  </div>
+  <div class="wktabs" id="wktabs"></div>
+  <div id="v-dias"><div id="wkpanels"></div></div>
+  <div id="v-kanban" style="display:none">
+    <div class="kb">
+      <div class="kbc kI"><div class="kbhd">🟡 Iniciado<span class="kbcnt" id="cnt-I">0</span></div><div class="kbbody" id="kb-I" data-st="Iniciado"></div></div>
+      <div class="kbc kR"><div class="kbhd">🔵 Revisar<span class="kbcnt" id="cnt-R">0</span></div><div class="kbbody" id="kb-R" data-st="Revisar"></div></div>
+      <div class="kbc kF"><div class="kbhd">✅ Finalizado<span class="kbcnt" id="cnt-F">0</span></div><div class="kbbody" id="kb-F" data-st="Finalizado"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CICLOS -->
+<div class="pn" id="pn-cycles">
+  <div class="tb"><div><div class="tb-title">Ciclos de Estudo</div>
+  <div class="tb-sub">2h/dia · LP nunca com RL no mesmo dia · Matérias exclusivas TJCE priorizadas · Sáb=Redação · Dom=Revisão+Simulado</div></div></div>
+  <div class="cgrid" id="cgrid"></div>
+</div>
+
+<!-- MATÉRIAS -->
+<div class="pn" id="pn-subjects">
+  <div class="tb"><div><div class="tb-title">Matérias e Conteúdo Programático</div>
+  <div class="tb-sub">Edital TJCE 01/2026 · FCC · Incidências pesquisadas em provas FCC/Tribunais de Justiça · Relevância 1–5</div></div></div>
+  <div class="sgrid" id="sgrid"></div>
+</div>
+
+<!-- PROGRESSO -->
+<div class="pn" id="pn-progress">
+  <div class="tb"><div class="tb-title">Progresso Geral</div></div>
+  <div class="srow" id="glob"></div>
+  <div class="pgrid" id="pbysubj"></div>
+</div>
+
+<!-- TEMPO -->
+<div class="pn" id="pn-time">
+  <div class="tb"><div class="tb-title">Tempo de Estudos</div></div>
+  <div class="tbox">
+    <div class="tboxt">Registro do Dia</div>
+    <div class="trow">
+      <label style="font-size:11px;font-weight:600;color:var(--muted)">Data</label>
+      <input type="date" class="dinp" id="tdate">
+      <button class="sbtn" onclick="loadTT()" style="font-size:11px;padding:5px 12px">Carregar</button>
+    </div>
+    <table class="tt">
+      <thead><tr><th>Disciplina</th><th>Horas (HH:MM)</th><th>Questões</th><th>Erros</th><th>% Acertos</th></tr></thead>
+      <tbody id="ttbody"></tbody>
+    </table>
+    <div style="margin-top:14px;display:flex;justify-content:flex-end">
+      <button class="sbtn" onclick="saveTD()">💾 Salvar Dia</button>
+    </div>
+  </div>
+  <div class="tbox">
+    <div class="tboxt">Histórico de Sessões</div>
+    <div id="hist">Nenhum registro ainda.</div>
+  </div>
+</div>
+
+</main>
+
+<!-- MODAL ADICIONAR/EDITAR -->
+<div class="mover" id="m-add" onclick="cAdd(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mtitle" id="m-add-t">Adicionar Tópico</div>
+    <input type="hidden" id="eid">
+    <div class="mf"><label class="mlbl">Matéria</label><select class="msel" id="f-subj"></select></div>
+    <div class="mf"><label class="mlbl">Título</label><input type="text" class="minp" id="f-title" placeholder="Ex: Contratos em Espécie (481-853)"></div>
+    <div class="mf"><label class="mlbl">Detalhe (opcional)</label><textarea class="mta" id="f-topic" placeholder="Descrição ou observação..."></textarea></div>
+    <div class="mf"><label class="mlbl">Relevância (1=baixa → 5=alta)</label><select class="msel" id="f-rel"><option value="5">5 — Altíssima</option><option value="4">4 — Alta</option><option value="3" selected>3 — Média</option><option value="2">2 — Baixa</option><option value="1">1 — Muito baixa</option></select></div>
+    <div class="mf"><label class="mlbl">Semana</label><select class="msel" id="f-week"></select></div>
+    <div class="mf"><label class="mlbl">Dia</label><select class="msel" id="f-day">
+      <option value="0">Segunda</option><option value="1">Terça</option><option value="2">Quarta</option>
+      <option value="3">Quinta</option><option value="4">Sexta</option><option value="5">Sábado</option><option value="6">Domingo</option>
+    </select></div>
+    <div class="mf"><label class="mlbl">Status</label><select class="msel" id="f-st"><option>Pendente</option><option>Iniciado</option><option>Revisar</option><option>Finalizado</option></select></div>
+    <div class="mf"><label class="mlbl">Método</label><select class="msel" id="f-mt"><option>Aula</option><option>Questões</option><option>Leitura</option></select></div>
+    <div class="macts"><button class="gbtn" onclick="cAdd()">Cancelar</button><button class="pbtn" onclick="saveCard()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- MODAL EXCLUIR -->
+<div class="mover" id="m-del" onclick="cDel(event)">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:340px">
+    <div class="mtitle">Excluir tópico?</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Essa ação não pode ser desfeita.</p>
+    <div class="macts"><button class="gbtn" onclick="cDel()">Cancelar</button><button class="dbtn" onclick="confDel()">Excluir</button></div>
+  </div>
+</div>
+
+<!-- MODAL DATA PROVA -->
+<div class="mover" id="m-exam" onclick="cExam(event)">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:320px">
+    <div class="mtitle">📅 Data da Prova</div>
+    <div class="mf"><label class="mlbl">Data</label><input type="date" class="minp" id="exam-inp" value="2026-08-09"></div>
+    <div class="macts"><button class="gbtn" onclick="cExam()">Cancelar</button><button class="pbtn" onclick="saveExam()">Salvar</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════
+// DADOS — baseados no edital TJCE G07 + pesquisa JSON
+// ════════════════════════════════════════════════════
+const SUBJS = [
+  {k:'LP',  l:'Língua Portuguesa',       c:'#005f8e',bg:'#ddeef9', note:'FCC cobra muito: interpretação, morfossintaxe, concordância'},
+  {k:'DC',  l:'D. Constitucional',       c:'#006d73',bg:'#d5eceb', note:'Base DPE — foco: Poder Judiciário, Dir. Fundamentais, Org. Estado'},
+  {k:'DA',  l:'D. Administrativo',       c:'#6b2fa8',bg:'#ecdff7', note:'Base DPE — foco: Atos, Agentes, Licitações 14.133, Improbidade'},
+  {k:'DCiv',l:'D. Civil',                c:'#8a3a10',bg:'#fce8d8', note:'⚡ EXCLUSIVO TJCE — maior lacuna. Prioridade máxima!'},
+  {k:'DPC', l:'D. Proc. Civil',          c:'#3d7a1f',bg:'#e0f2d8', note:'⚡ EXCLUSIVO TJCE — CPC, Recursos, Tutela Provisória, Execução'},
+  {k:'DPP', l:'D. Penal + Proc. Penal',  c:'#961f6a',bg:'#fde0ea', note:'Base DPE — foco: Crimes contra Adm., Teoria do Crime, Recursos'},
+  {k:'RL',  l:'Raciocínio Lógico',       c:'#8a6300',bg:'#fff0cc', note:'⚡ EXCLUSIVO TJCE — Lógica de Proposições e Sequências são as mais cobradas'},
+  {k:'LCE', l:'Legislação CE',           c:'#8a4010',bg:'#ffe8d8', note:'⚡ EXCLUSIVO TJCE — Lei 16.397/2017 (Org. Judiciária CE) é prioridade'},
+  {k:'PCD', l:'Direitos das PCD',        c:'#5030a0',bg:'#e8e0f8', note:'⚡ EXCLUSIVO TJCE — Lei 13.146/2015 é o tópico mais cobrado'},
+  {k:'RED', l:'Redação',                 c:'#c96b00',bg:'#fdecd8', note:'Dissertativa-argumentativa FCC — sábado'},
+];
+
+// Tópicos com relevância baseada na pesquisa do colega (1-5)
+const TOPICS = {
+  LP:[
+    {t:'Compreensão e Interpretação de Textos',r:5},
+    {t:'Reescrita / Coesão / Coerência / Clareza',r:5},
+    {t:'Morfossintaxe e Classes de Palavras',r:5},
+    {t:'Concordância e Regência',r:4},
+    {t:'Semântica / Denotação-Conotação / Figuras',r:4},
+    {t:'Pontuação',r:3},
+    {t:'Crase',r:3},
+    {t:'Vozes do Verbo e Correlação Verbal',r:3},
+    {t:'Ortografia e Acentuação',r:2},
+    {t:'Discurso Direto / Indireto / Indireto Livre',r:2},
+    {t:'Tipologia e Gêneros Textuais',r:1},
+    {t:'Colocação Pronominal',r:1},
+  ],
+  DC:[
+    {t:'Direitos e Garantias Fundamentais (art. 5º-17)',r:5},
+    {t:'Poder Legislativo (44-75) + Processo Legislativo',r:5},
+    {t:'Poder Judiciário (92-126) + CNJ + STF/STJ + TJs',r:5},
+    {t:'Organização do Estado + Competências + Intervenção Federal',r:4},
+    {t:'Teoria/Aplicabilidade/Eficácia das Normas + Princípios',r:4},
+    {t:'Administração Pública (arts. 37-41) + Servidores Públicos',r:4},
+    {t:'Ordem Social: Seguridade/Saúde/Previdência/Assistência',r:3},
+    {t:'Controle de Constitucionalidade + Súmula Vinculante',r:3},
+    {t:'Funções Essenciais à Justiça (MP, Adv. Pública, Defensoria)',r:2},
+    {t:'Poder Executivo (76-91) + Atribuições do Presidente',r:2},
+    {t:'Finanças Públicas + Tributação e Orçamento (arts. 145-169)',r:2},
+    {t:'Ações Constitucionais (HC, HD, MS, MI, AP, ACP)',r:1},
+    {t:'Ordem Econômica e Financeira (arts. 170-192)',r:1},
+  ],
+  DA:[
+    {t:'Licitações e Contratos (14.133/2021 + Pregão + SRP)',r:5},
+    {t:'Agentes Públicos (Lei 8.112 + Lei 11.416/2006) + PAD',r:5},
+    {t:'Ato Administrativo + Discricionariedade e Vinculação',r:5},
+    {t:'Serviços Públicos + Concessão/Permissão (8.987) + PPP',r:4},
+    {t:'Organização Administrativa (direta/indireta) + Órgãos',r:4},
+    {t:'Improbidade Administrativa (Lei 8.429 + Lei 14.230)',r:4},
+    {t:'Poderes Administrativos + Abuso de Autoridade (13.869)',r:3},
+    {t:'LAI (12.527) + LGPD (13.709) + LINDB',r:3},
+    {t:'Processo Administrativo (Lei 9.784/1999) + PAD',r:3},
+    {t:'Regime Jurídico Adm + Princípios + Conceito',r:2},
+    {t:'Responsabilidade Civil/Extracontratual do Estado',r:2},
+    {t:'Controle da Administração + Tomadas de Contas',r:2},
+    {t:'Parcerias 3º Setor (13.019) + Convênios',r:1},
+    {t:'Intervenção do Estado na Propriedade (desapropriação)',r:1},
+    {t:'Bens Públicos (regime, classificação, alienação)',r:1},
+  ],
+  DCiv:[
+    {t:'Fatos Jurídicos: Negócio, Defeitos, Prescrição (104-232)',r:5},
+    {t:'Pessoas Naturais e Jurídicas (1-78) + Dir. Personalidade',r:5},
+    {t:'Direito das Coisas: Posse, Propriedade, Dir. Reais (1196-1510)',r:5},
+    {t:'Contratos em Espécie (481-853)',r:4},
+    {t:'Direito das Obrigações (233-420)',r:4},
+    {t:'Direito de Família (1511-1783)',r:3},
+    {t:'Responsabilidade Civil + Atos Unilaterais',r:3},
+    {t:'Direito das Sucessões (1784-2027)',r:3},
+    {t:'Contratos em Geral (421-480)',r:2},
+    {t:'Leis especiais (Locação, CDC, LBI, Marco Civil)',r:2},
+    {t:'LINDB + Princípios + Eficácia da Lei no Tempo/Espaço',r:1},
+    {t:'Bens (79-103)',r:1},
+  ],
+  DPC:[
+    {t:'Processo de Conhecimento (petição→sentença) + Cumprimento',r:5},
+    {t:'Sujeitos do Processo (partes, litisconsórcio, intervenção)',r:5},
+    {t:'Recursos + Reclamação + IRDR + Repercussão Geral',r:4},
+    {t:'Atos Processuais (forma, prazos, citação, nulidades)',r:4},
+    {t:'Normas Fundamentais + Jurisdição + Ação + Pressupostos',r:3},
+    {t:'Processo de Execução + Embargos + Pré-Executividade',r:3},
+    {t:'Procedimentos Especiais (Possessórias, Família, MS, ACP)',r:2},
+    {t:'Tutela Provisória (urgência e evidência)',r:2},
+    {t:'Competência (absoluta/relativa, conflito, prorrogação)',r:1},
+  ],
+  DPP:[
+    {t:'Crimes contra a Administração Pública (312-359-H)',r:5},
+    {t:'Teoria do Crime (tipicidade, ilicitude, culpabilidade)',r:5},
+    {t:'Penas (espécies, cominação) + Aplicação',r:4},
+    {t:'Leis especiais: Abuso 13.869 + Lavagem 9.613 + Crimes Lic.',r:4},
+    {t:'Crimes contra o Patrimônio (155-183)',r:3},
+    {t:'Princípios + Aplicação da Lei Penal',r:3},
+    {t:'Ação Penal + Ação Civil ex delicto',r:5},
+    {t:'Recursos + Habeas Corpus',r:5},
+    {t:'Procedimentos: Comum, Tribunal do Júri, Especiais',r:4},
+    {t:'Prisão + Medidas Cautelares + Liberdade Provisória',r:4},
+    {t:'Jurisdição e Competência Penal',r:3},
+    {t:'Prova no Processo Penal',r:3},
+    {t:'Inquérito Policial (fase pré-processual)',r:2},
+    {t:'JECrim (9.099 + 10.259) + LEP (7.210)',r:1},
+  ],
+  RL:[
+    {t:'Lógica de Proposições e Argumentação',r:5},
+    {t:'Sequências / Raciocínio Sequencial',r:5},
+    {t:'Proporcionalidade, Regra de 3, %',r:4},
+    {t:'Estatística — Tendência Central (média/mediana/moda)',r:4},
+    {t:'Orientação Espacial e Temporal',r:3},
+    {t:'Estatística — Dispersão (desvio/variância/amplitude)',r:2},
+    {t:'Estatística — Gráficos e Tabelas',r:2},
+    {t:'Lógica de 1ª Ordem (Quantificadores)',r:1},
+  ],
+  LCE:[
+    {t:'Lei 16.397/2017 — Organização Judiciária CE',r:5},
+    {t:'Lei 9.826/1974 — Estatuto Servidores Civis CE',r:4},
+    {t:'Legislação Previdenciária do Ceará',r:2},
+  ],
+  PCD:[
+    {t:'Lei 13.146/2015 — Estatuto da PCD',r:5},
+    {t:'Lei 7.853/1989 + Decreto 3.298/1999',r:4},
+    {t:'Outras leis (10.098, 10.048, 8.899, 8.160, 11.126)',r:2},
+  ],
+  RED:[
+    {t:'Estrutura da dissertação-argumentativa FCC',r:5},
+    {t:'Introdução: contextualização e tese',r:4},
+    {t:'Desenvolvimento: argumentação e fundamentação',r:4},
+    {t:'Conclusão: proposta de intervenção',r:4},
+    {t:'Repertório sociocultural e linguagem formal',r:3},
+    {t:'Prática: produção e revisão de redação completa',r:5},
+  ],
+};
+
+// Relevância numérica → label
+const RL = {5:'⚡ Máxima',4:'🔴 Alta',3:'🟡 Média',2:'🟢 Baixa',1:'⬜ Mínima'};
+const RC = {5:'r5',4:'r4',3:'r3',2:'r2',1:'r1'};
+
+// SEMANAS: 18/05 → 09/08/2026 (12 semanas, última = revisão)
+function mkWeeks(){
+  const s=new Date(2026,4,18), e=new Date(2026,7,9);
+  const ws=[]; let c=new Date(s), n=1;
+  while(c<=e){
+    const ws_=new Date(c), we_=new Date(c);
+    we_.setDate(we_.getDate()+6);
+    const end=we_>e?new Date(e):new Date(we_);
+    const isLast=(n>=12);
+    ws.push({n, start:new Date(ws_), end, isLast});
+    c.setDate(c.getDate()+7); n++;
+    if(n>13) break;
+  }
+  return ws;
+}
+const WEEKS=mkWeeks();
+
+// Ciclo semanal de 2h/dia:
+// Seg: DPC(1h) + DCiv(1h)
+// Ter: LP(1h) + DC(1h)
+// Qua: DCiv(1h) + DPP(1h)
+// Qui: DPC(1h) + DA(1h)
+// Sex: RL(1h) + LCE+PCD(1h) — RL nunca com LP
+// Sab: RED(1h) + DCiv(30min) + DPP(30min)
+// Dom: Revisão+Simulado
+const CYCLE=[
+  [{s:'DPC'},{s:'DCiv'}],
+  [{s:'LP'},{s:'DC'}],
+  [{s:'DCiv'},{s:'DPP'}],
+  [{s:'DPC'},{s:'DA'}],
+  [{s:'RL'},{s:'LCE'},{s:'PCD'}],
+  [{s:'RED'},{s:'DCiv'}],
+  [{s:'DPC'},{s:'DCiv'}],
+];
+
+let cards=[], cid=500;
+function buildCards(){
+  const ti={};
+  SUBJS.forEach(s=>{ti[s.k]=0});
+  WEEKS.forEach((wk,wi)=>{
+    for(let d=0;d<7;d++){
+      const dd=new Date(wk.start); dd.setDate(dd.getDate()+d);
+      if(dd>wk.end) break;
+      if(wk.isLast){
+        SUBJS.forEach((sj,si)=>{
+          if(si%7===d){
+            cards.push({id:cid++,w:wi,d,s:sj.k,title:'Revisão: '+sj.l,topic:'Revisão final + questões FCC',st:'Pendente',mt:'Questões',r:5});
+          }
+        });
+        continue;
+      }
+      const slots=CYCLE[d]||[];
+      slots.forEach(sl=>{
+        const tps=TOPICS[sl.s]||[];
+        // Ordenar por relevância desc e pegar em sequência
+        const sorted=[...tps].sort((a,b)=>b.r-a.r);
+        const tp=sorted[ti[sl.s]%sorted.length];
+        cards.push({id:cid++,w:wi,d,s:sl.s,title:tp.t,topic:'',st:'Pendente',mt:'Aula',r:tp.r});
+        ti[sl.s]++;
+      });
+    }
+  });
+}
+buildCards();
+
+let tData={}, examDate=new Date('2026-08-09T08:00:00'), delId=null;
+
+// ── UTILS ──
+const fmt=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const pad=n=>String(n).padStart(2,'0');
+const DN=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const getSJ=k=>SUBJS.find(s=>s.k===k)||{k,l:k,c:'#888',bg:'#eee'};
+
+function toast(msg,t='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='toast on '+t;
+  setTimeout(()=>el.className='toast',2500);
+}
+
+// ── COUNTDOWN ──
+function tick(){
+  const diff=examDate-new Date();
+  if(diff<=0){document.getElementById('examlbl').textContent='DIA DA PROVA!';return}
+  document.getElementById('cdd').textContent=pad(Math.floor(diff/86400000));
+  document.getElementById('cdh').textContent=pad(Math.floor(diff%86400000/3600000));
+  document.getElementById('cdm').textContent=pad(Math.floor(diff%3600000/60000));
+  document.getElementById('cds').textContent=pad(Math.floor(diff%60000/1000));
+  document.getElementById('examlbl').textContent=examDate.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+setInterval(tick,1000); tick();
+
+// ── TAB ──
+function tab(id,el){
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pn').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('pn-'+id).classList.add('on');
+  if(id==='subjects') renderSubjects();
+  if(id==='progress') renderProgress();
+  if(id==='time') initTime();
+  if(id==='cycles') renderCycles();
+}
+
+// ── RENDER WEEKS ──
+function renderWeeks(){
+  const tc=document.getElementById('wktabs'), pc=document.getElementById('wkpanels');
+  tc.innerHTML=''; pc.innerHTML='';
+  WEEKS.forEach((wk,wi)=>{
+    const b=document.createElement('button');
+    b.className='wkbtn'+(wi===0?' on':'');
+    b.textContent=`Sem ${wk.n} · ${fmt(wk.start)}`+(wk.isLast?' 🔁':'');
+    b.onclick=()=>{
+      document.querySelectorAll('.wkbtn').forEach(x=>x.classList.remove('on'));
+      document.querySelectorAll('.wkpn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      document.getElementById('wp-'+wi).classList.add('on');
+    };
+    tc.appendChild(b);
+    const p=document.createElement('div');
+    p.className='wkpn'+(wi===0?' on':'');
+    p.id='wp-'+wi;
+    p.innerHTML=renderWkPanel(wk,wi);
+    pc.appendChild(p);
+  });
+  setupDD();
+}
+
+function renderWkPanel(wk,wi){
+  let h='<div class="dgrid">';
+  for(let d=0;d<7;d++){
+    const dd=new Date(wk.start); dd.setDate(dd.getDate()+d);
+    if(dd>wk.end) continue;
+    const cs=cards.filter(c=>c.w===wi&&c.d===d);
+    let dhc='dhd'; if(d===6)dhc+=' d-sun'; else if(d===5)dhc+=' d-sat'; else if(wk.isLast)dhc+=' d-rev';
+    h+=`<div class="dcol"><div class="${dhc}"><span class="dname">${DN[d]}</span><span class="ddt">${fmt(dd)}</span></div>
+    <div class="dcards" data-w="${wi}" data-d="${d}" id="dc-${wi}-${d}">
+      ${cs.map(renderCard).join('')}
+      <button class="addbtn" onclick="openAddFor(${wi},${d})"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button>
+    </div></div>`;
+  }
+  return h+'</div>';
+}
+
+function renderCard(c){
+  const sj=getSJ(c.s);
+  const sc=c.st!=='Pendente'?'s-'+c.st[0]:'';
+  return`<div class="card ${sc}" id="c-${c.id}" draggable="true" data-id="${c.id}">
+    <div class="card-tags">
+      <span class="tag t-${c.s}">${sj.l.split(' ')[0]}</span>
+      <span class="tag ${RC[c.r]||'r3'}">${RL[c.r]||'Média'}</span>
+    </div>
+    <div class="card-title">${c.title}</div>
+    ${c.topic?`<div class="card-sub">${c.topic}</div>`:''}
+    <div class="card-row">
+      <select class="mini-sel" onchange="chSt(${c.id},this.value)">
+        ${['Pendente','Iniciado','Revisar','Finalizado'].map(s=>`<option${c.st===s?' selected':''}>${s}</option>`).join('')}
+      </select>
+      <select class="mini-sel" style="max-width:80px" onchange="chMt(${c.id},this.value)">
+        ${['Aula','Questões','Leitura'].map(m=>`<option${c.mt===m?' selected':''}>${m}</option>`).join('')}
+      </select>
+      <div class="card-acts">
+        <button class="ca-btn" onclick="openEdit(${c.id})" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="ca-btn" onclick="openDel(${c.id})" title="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/></svg></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function chSt(id,v){const c=cards.find(x=>x.id===id);if(!c)return;c.st=v;renderWeeks();updKB();updStats()}
+function chMt(id,v){const c=cards.find(x=>x.id===id);if(!c)return;c.mt=v}
+
+// ── DRAG DROP ──
+let dragId=null;
+function setupDD(){
+  document.querySelectorAll('.card').forEach(el=>{
+    el.addEventListener('dragstart',()=>{dragId=+el.dataset.id;setTimeout(()=>el.classList.add('dragging'),0)});
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+  });
+  document.querySelectorAll('.dcards,.kbbody').forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('dov')});
+    z.addEventListener('dragleave',()=>z.classList.remove('dov'));
+    z.addEventListener('drop',e=>{
+      e.preventDefault();z.classList.remove('dov');
+      if(dragId===null)return;
+      const c=cards.find(x=>x.id===dragId);if(!c)return;
+      if(z.dataset.w!==undefined){c.w=+z.dataset.w;c.d=+z.dataset.d}
+      if(z.dataset.st)c.st=z.dataset.st;
+      renderWeeks();updKB();updStats();dragId=null;toast('Movido ✓');
+    });
+  });
+}
+
+function updKB(){
+  ['Iniciado','Revisar','Finalizado'].forEach(st=>{
+    const k=st[0];
+    const col=document.getElementById('kb-'+k); if(!col)return;
+    const sc=cards.filter(c=>c.st===st);
+    col.innerHTML=sc.map(renderCard).join('')||'<div style="font-size:11px;color:var(--faint);padding:6px">Nenhum item</div>';
+    document.getElementById('cnt-'+k).textContent=sc.length;
+    col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('dov')});
+    col.addEventListener('dragleave',()=>col.classList.remove('dov'));
+    col.addEventListener('drop',e=>{
+      e.preventDefault();col.classList.remove('dov');
+      if(dragId===null)return;
+      const c=cards.find(x=>x.id===dragId);if(!c)return;
+      c.st=st; renderWeeks();updKB();updStats();dragId=null;toast('Status: '+st);
+    });
+    sc.forEach(c=>{
+      const el=document.getElementById('c-'+c.id);
+      if(el){el.addEventListener('dragstart',()=>{dragId=c.id;setTimeout(()=>el.classList.add('dragging'),0)});el.addEventListener('dragend',()=>el.classList.remove('dragging'))}
+    });
+  });
+}
+
+function setv(v){
+  document.getElementById('v-dias').style.display=v==='dias'?'block':'none';
+  document.getElementById('v-kanban').style.display=v==='kanban'?'block':'none';
+  document.getElementById('vd').classList.toggle('on',v==='dias');
+  document.getElementById('vk').classList.toggle('on',v==='kanban');
+  if(v==='kanban')updKB();
+}
+
+// ── ADD/EDIT MODAL ──
+function fillDrops(){
+  document.getElementById('f-subj').innerHTML=SUBJS.map(s=>`<option value="${s.k}">${s.l}</option>`).join('');
+  document.getElementById('f-week').innerHTML=WEEKS.map((w,i)=>`<option value="${i}">Sem ${w.n} · ${fmt(w.start)}${w.isLast?' 🔁':''}</option>`).join('');
+}
+function openAdd(){fillDrops();document.getElementById('m-add-t').textContent='Adicionar Tópico';document.getElementById('eid').value='';document.getElementById('f-title').value='';document.getElementById('f-topic').value='';document.getElementById('f-st').value='Pendente';document.getElementById('f-mt').value='Aula';document.getElementById('f-rel').value='3';document.getElementById('m-add').classList.add('on')}
+function openAddFor(w,d){openAdd();document.getElementById('f-week').value=w;document.getElementById('f-day').value=d}
+function cAdd(e){if(!e||e.target===document.getElementById('m-add'))document.getElementById('m-add').classList.remove('on')}
+function openEdit(id){
+  const c=cards.find(x=>x.id===id);if(!c)return;
+  fillDrops();
+  document.getElementById('m-add-t').textContent='Editar Tópico';
+  document.getElementById('eid').value=id;
+  document.getElementById('f-subj').value=c.s;
+  document.getElementById('f-title').value=c.title;
+  document.getElementById('f-topic').value=c.topic||'';
+  document.getElementById('f-rel').value=c.r||3;
+  document.getElementById('f-week').value=c.w;
+  document.getElementById('f-day').value=c.d;
+  document.getElementById('f-st').value=c.st;
+  document.getElementById('f-mt').value=c.mt;
+  document.getElementById('m-add').classList.add('on');
+}
+function saveCard(){
+  const eid=document.getElementById('eid').value;
+  const sj=document.getElementById('f-subj').value,
+        ti=document.getElementById('f-title').value.trim(),
+        tp=document.getElementById('f-topic').value.trim(),
+        rl=+document.getElementById('f-rel').value,
+        wk=+document.getElementById('f-week').value,
+        dy=+document.getElementById('f-day').value,
+        st=document.getElementById('f-st').value,
+        mt=document.getElementById('f-mt').value;
+  if(!ti){alert('Informe o título.');return}
+  if(eid) Object.assign(cards.find(x=>x.id===+eid),{s:sj,title:ti,topic:tp,r:rl,w:wk,d:dy,st,mt});
+  else cards.push({id:cid++,w:wk,d:dy,s:sj,title:ti,topic:tp,st,mt,r:rl});
+  document.getElementById('m-add').classList.remove('on');
+  renderWeeks();updKB();updStats();toast(eid?'Atualizado ✓':'Adicionado ✓');
+}
+function openDel(id){delId=id;document.getElementById('m-del').classList.add('on')}
+function cDel(e){if(!e||e.target===document.getElementById('m-del'))document.getElementById('m-del').classList.remove('on')}
+function confDel(){cards=cards.filter(c=>c.id!==delId);document.getElementById('m-del').classList.remove('on');renderWeeks();updKB();updStats();toast('Excluído')}
+
+// ── SUBJECTS ──
+function renderSubjects(){
+  document.getElementById('sgrid').innerHTML=SUBJS.map(sj=>{
+    const tps=TOPICS[sj.k]||[];
+    const sc=cards.filter(c=>c.s===sj.k);
+    const done=sc.filter(c=>c.st==='Finalizado').length;
+    const pct=tps.length?Math.round(done/tps.length*100):0;
+    return`<div class="scard">
+      <div class="shd" style="background:${sj.bg}20;border-bottom:2px solid ${sj.c}22">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><span class="tag t-${sj.k}" style="margin-bottom:4px">${sj.l}</span><div class="snote">${sj.note}</div></div>
+          <div style="text-align:right;flex-shrink:0;margin-left:8px"><div style="font-family:Outfit,sans-serif;font-size:18px;font-weight:700;color:${sj.c}">${pct}%</div><div style="font-size:10px;color:var(--muted)">${done}/${tps.length}</div></div>
+        </div>
+        <div class="pbar" style="margin-top:6px"><div class="pfill" style="width:${pct}%;background:${sj.c}"></div></div>
+      </div>
+      <div class="stps">${tps.sort((a,b)=>b.r-a.r).map(tp=>{
+        const tc=sc.find(c=>c.title===tp.t);
+        const st=tc?tc.st:'Pendente';
+        const dc=st==='Finalizado'?'df':st==='Revisar'?'dr':st==='Iniciado'?'di':'dp';
+        return`<div class="tp-row"><div class="dot ${dc}"></div><div class="tp-nm">${tp.t}</div><span class="tag ${RC[tp.r]}">${RL[tp.r]}</span></div>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PROGRESS ──
+function updStats(){
+  const tot=cards.length, done=cards.filter(c=>c.st==='Finalizado').length,
+        rev=cards.filter(c=>c.st==='Revisar').length, go=cards.filter(c=>c.st==='Iniciado').length,
+        pct=tot?Math.round(done/tot*100):0;
+  const g=document.getElementById('glob');if(!g)return;
+  g.innerHTML=`
+    <div class="sc"><div class="sc-lbl">Total de Tópicos</div><div class="sc-val">${tot}</div></div>
+    <div class="sc"><div class="sc-lbl">Finalizados</div><div class="sc-val" style="color:var(--suc)">${done}</div><div class="pbar"><div class="pfill" style="width:${pct}%;background:var(--suc)"></div></div></div>
+    <div class="sc"><div class="sc-lbl">Em Andamento</div><div class="sc-val" style="color:var(--warn)">${go}</div></div>
+    <div class="sc"><div class="sc-lbl">Para Revisar</div><div class="sc-val" style="color:var(--blue)">${rev}</div></div>
+    <div class="sc"><div class="sc-lbl">Progresso Geral</div><div class="sc-val">${pct}%</div><div class="pbar"><div class="pfill" style="width:${pct}%"></div></div></div>
+    <div class="sc"><div class="sc-lbl">Dias para a Prova</div><div class="sc-val" id="stat-dias" style="color:var(--pri)">--</div></div>`;
+  const pd=document.getElementById('pbysubj');if(!pd)return;
+  pd.innerHTML=SUBJS.map(sj=>{
+    const sc=cards.filter(c=>c.s===sj.k);
+    const d=sc.filter(c=>c.st==='Finalizado').length;
+    const p=sc.length?Math.round(d/sc.length*100):0;
+    const alta=sc.filter(c=>c.r>=4&&c.st==='Finalizado').length;
+    const altaTot=sc.filter(c=>c.r>=4).length;
+    return`<div class="pc-card">
+      <div class="pc-top"><span class="tag t-${sj.k}">${sj.l}</span><span class="pc-pct" style="color:${sj.c}">${p}%</span></div>
+      <div class="pbar"><div class="pfill" style="width:${p}%;background:${sj.c}"></div></div>
+      <div class="pc-det">${d}/${sc.length} tópicos · Alta inc.: ${alta}/${altaTot}</div>
+    </div>`;
+  }).join('');
+  // atualiza dias
+  const dd=Math.max(0,Math.ceil((examDate-new Date())/86400000));
+  const el=document.getElementById('stat-dias');if(el)el.textContent=dd;
+}
+function renderProgress(){updStats()}
+
+// ── CYCLES ──
+function renderCycles(){
+  const slots=[
+    {d:'Segunda-feira',dt:new Date(2026,4,18),slots:[{s:'DPC',t:'Processo de Conhecimento + Sujeitos (1h)',r:5},{s:'DCiv',t:'Fatos Jurídicos + Pessoas (1h)',r:5}]},
+    {d:'Terça-feira', dt:new Date(2026,4,19),slots:[{s:'LP',t:'Interpretação de Textos + Morfossintaxe (1h)',r:5},{s:'DC',t:'Poder Judiciário + Dir. Fundamentais (1h)',r:5}]},
+    {d:'Quarta-feira',dt:new Date(2026,4,20),slots:[{s:'DCiv',t:'Direito das Coisas + Obrigações (1h)',r:5},{s:'DPP',t:'Crimes c/ Adm. + Teoria do Crime (1h)',r:5}]},
+    {d:'Quinta-feira',dt:new Date(2026,4,21),slots:[{s:'DPC',t:'Recursos + Atos Processuais (1h)',r:4},{s:'DA',t:'Licitações 14.133 + Agentes Públicos (1h)',r:5}]},
+    {d:'Sexta-feira', dt:new Date(2026,4,22),slots:[{s:'RL',t:'Lógica de Proposições + Sequências (40min)',r:5},{s:'LCE',t:'Lei 16.397 (Org. Judiciária CE) (40min)',r:5},{s:'PCD',t:'Lei 13.146/2015 (Estatuto PCD) (40min)',r:5}]},
+    {d:'Sábado',      dt:new Date(2026,4,23),slots:[{s:'RED',t:'Redação dissertativa-argumentativa FCC (1h)',r:5},{s:'DCiv',t:'Contratos + Responsabilidade Civil (1h)',r:4}]},
+    {d:'Domingo',     dt:new Date(2026,4,24),slots:[{s:'DPC',t:'Revisão semanal + Simulado FCC (1h)',r:5},{s:'DCiv',t:'Questões — tópicos da semana (1h)',r:5}]},
+  ];
+  document.getElementById('cgrid').innerHTML=slots.map(({d,dt,slots:ss})=>`
+    <div class="ccard">
+      <div class="cday">${d}</div>
+      <div class="csub">${fmt(dt)} · 2h · Ciclo base semanal</div>
+      ${ss.map(sl=>{const sj=getSJ(sl.s);return`<div class="cslot">
+        <div class="cinfo">
+          <span class="tag t-${sl.s}" style="margin-bottom:3px">${sj.l}</span>
+          <div class="ctitle">${sl.t}</div>
+          <span class="tag ${RC[sl.r]}">${RL[sl.r]}</span>
+        </div>
+      </div>`}).join('')}
+    </div>`).join('');
+}
+
+// ── TIME ──
+function initTime(){
+  const el=document.getElementById('tdate');
+  if(!el.value)el.value=new Date().toISOString().slice(0,10);
+  loadTT();
+}
+function loadTT(){
+  const dt=document.getElementById('tdate').value, sv=tData[dt]||[];
+  document.getElementById('ttbody').innerHTML=SUBJS.map(sj=>{
+    const rec=sv.find(r=>r.s===sj.k)||{h:'',q:'',e:''};
+    return`<tr><td><span class="tag t-${sj.k}">${sj.l}</span></td>
+    <td><input type="text" class="hinp" placeholder="00:00" value="${rec.h||''}" data-s="${sj.k}" data-f="h"></td>
+    <td><input type="number" class="ninp" min="0" placeholder="0" value="${rec.q||''}" data-s="${sj.k}" data-f="q" oninput="calcPct(this)"></td>
+    <td><input type="number" class="ninp" min="0" placeholder="0" value="${rec.e||''}" data-s="${sj.k}" data-f="e" oninput="calcPct(this)"></td>
+    <td id="pct-${sj.k}">${mkPct(rec.q,rec.e)}</td></tr>`;
+  }).join('');
+}
+function mkPct(q,e){
+  const t=+q||0, er=+e||0;
+  if(!t)return'<span style="color:var(--faint)">—</span>';
+  const p=Math.max(0,Math.min(100,Math.round((t-er)/t*100)));
+  const cl=p<70?'pc-r':p<=80?'pc-y':'pc-g';
+  return`<span class="pctd ${cl}">${p}%</span>`;
+}
+function calcPct(el){
+  const s=el.dataset.s, tr=el.closest('tr');
+  const q=tr.querySelector('[data-f="q"]').value, e=tr.querySelector('[data-f="e"]').value;
+  document.getElementById('pct-'+s).innerHTML=mkPct(q,e);
+}
+function saveTD(){
+  const dt=document.getElementById('tdate').value, rows=[];
+  document.querySelectorAll('#ttbody tr').forEach(tr=>{
+    const s=tr.querySelector('[data-f="h"]').dataset.s;
+    const h=tr.querySelector('[data-f="h"]').value||'';
+    const q=tr.querySelector('[data-f="q"]').value||'';
+    const e=tr.querySelector('[data-f="e"]').value||'';
+    if(h||q)rows.push({s,h,q,e});
+  });
+  tData[dt]=rows; renderHist(); toast('Salvo ✓');
+}
+function renderHist(){
+  const ks=Object.keys(tData).sort().reverse();
+  if(!ks.length){document.getElementById('hist').innerHTML='<span style="color:var(--muted);font-size:13px">Nenhum registro ainda.</span>';return}
+  document.getElementById('hist').innerHTML=ks.map(k=>{
+    const rs=tData[k].filter(r=>r.h&&r.h!=='00:00');if(!rs.length)return'';
+    const d=new Date(k+'T12:00:00');
+    return`<div style="margin-bottom:14px">
+      <div style="font-family:Outfit,sans-serif;font-weight:700;font-size:13px;margin-bottom:6px">${d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${rs.map(r=>`
+        <div style="background:var(--surfoff);border-radius:var(--r);padding:5px 10px;font-size:11px;display:flex;align-items:center;gap:5px">
+          <span class="tag t-${r.s}">${getSJ(r.s).l.split(' ')[0]}</span>
+          ⏱ ${r.h}${r.q?` · ${r.q}Q ${mkPct(r.q,r.e)}`:''}
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).filter(Boolean).join('');
+}
+
+// ── EXAM MODAL ──
+function openExam(){document.getElementById('m-exam').classList.add('on')}
+function cExam(e){if(!e||e.target===document.getElementById('m-exam'))document.getElementById('m-exam').classList.remove('on')}
+function saveExam(){
+  const v=document.getElementById('exam-inp').value;
+  if(v){examDate=new Date(v+'T08:00:00');tick()}
+  document.getElementById('m-exam').classList.remove('on');
+  toast('Data salva ✓');
+}
+
+// ── THEME ──
+(()=>{
+  const btn=document.getElementById('thbtn'), r=document.documentElement;
+  let th=localStorage.getItem('tjce-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.dataset.theme=th;
+  btn.addEventListener('click',()=>{th=th==='dark'?'light':'dark';r.dataset.theme=th;localStorage.setItem('tjce-theme',th)});
+})();
+
+// ── INIT ──
+renderWeeks();
+updStats();
+</script>
+</body>
+</html>
